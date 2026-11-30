@@ -37,6 +37,27 @@ const ANGELS = [
   ["Silvio Savarese", "Chief Scientist Salesforce AI Research"],
 ];
 
+// TODO: replace with the real store listings once they're confirmed
+const APP_STORE_URL = "https://www.astrocade.com";
+const PLAY_STORE_URL = "https://www.astrocade.com";
+
+/** App store download badge (Figma "Download - Component"). */
+function StoreBadge({ href, icon, iconW, iconH, prompt, store }: { href: string; icon: string; iconW: number; iconH: number; prompt: string; store: string }) {
+  return (
+    <a
+      href={href}
+      aria-label={`${prompt} ${store}`}
+      className="flex items-center gap-[9.3px] rounded-[10.4px] bg-white px-[13px] py-[9.3px] text-black transition-transform duration-300 hover:-translate-y-0.5"
+    >
+      <img src={icon} alt="" className="shrink-0" style={{ width: iconW, height: iconH }} />
+      <span className="flex flex-col whitespace-nowrap font-medium">
+        <span className="-mb-[4.5px] text-[13.5px] leading-[16px]">{prompt}</span>
+        <span className="text-[28.6px] leading-[33.86px] tracking-[-0.07em]">{store}</span>
+      </span>
+    </a>
+  );
+}
+
 function Mask({ src, w, h, alt }: { src: string; w: number; h: number; alt: string }) {
   return (
     <span
@@ -160,16 +181,14 @@ export default function Home() {
         {/* ── End module: boxes grow and shrink on repeat ── */}
         <InView className="absolute left-0 h-[810px] w-[1440px] overflow-hidden bg-navy" style={{ top: Y(6115) }} threshold={0.2}>
           <EndBoxes />
-          <h2 className="a-up absolute left-[148px] top-[104px] w-[625px] text-[48px] font-medium leading-[0.95] tracking-[-0.06em]">
-            ...and a community of funds, founders and operators who’ve believed in Astrocade from day one.
+          <h2 className="a-up absolute left-[148px] top-[104px] w-[625px] text-[48px] font-medium [text-wrap:wrap] leading-[0.95] tracking-[-0.06em]">
+            ...and a community of funds, founders and operators <br />
+            who’ve believed in Astrocade from day one.
           </h2>
-          <a
-            href="https://www.astrocade.com"
-            className="a-up absolute left-[148px] top-[328px] rounded-full p-6 text-[16px] font-medium leading-none text-dark-navy transition-[background-position] duration-500 hover:[background-position:0_100%]"
-            style={{ ...d(0.15), backgroundImage: "linear-gradient(180deg, #2be1a2 0%, #5578ff 50%, #5578ff 100%)", backgroundSize: "100% 200%" }}
-          >
-            Play Astrocade
-          </a>
+          <div className="a-up absolute left-[148px] top-[368px] flex items-center gap-4" style={d(0.15)}>
+            <StoreBadge href={APP_STORE_URL} icon="/img/home/badge-apple.svg" iconW={27.9} iconH={33.86} prompt="Download on the" store="App Store" />
+            <StoreBadge href={PLAY_STORE_URL} icon="/img/home/badge-google.svg" iconW={33.87} iconH={36.84} prompt="Get it on" store="Google Play" />
+          </div>
         </InView>
 
         {/* ── Footer ── */}
