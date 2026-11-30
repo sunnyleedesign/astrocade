@@ -259,9 +259,9 @@ export function Founders() {
 /* ───────────── End module: 3 boxes resize through 3 storyboard states, on repeat ───────────── */
 type Box = { x: number; y: number; s: number };
 const END_STATES: Box[][] = [
-  // [raft video, domino video, green image]
-  [{ x: 1079, y: -21, s: 450 }, { x: 730, y: 429, s: 349 }, { x: 560, y: 429, s: 150 }],
+  // [raft video, domino video, green image] — Figma "End 4" → "End 6" → "End 7"
   [{ x: 1235, y: 51, s: 294 }, { x: 730, y: 345, s: 505 }, { x: 560, y: 673, s: 150 }],
+  [{ x: 1079, y: -21, s: 450 }, { x: 730, y: 429, s: 349 }, { x: 560, y: 581, s: 150 }],
   [{ x: 1235, y: -49, s: 435 }, { x: 1035, y: 386, s: 200 }, { x: 619, y: 386, s: 396 }],
 ];
 
