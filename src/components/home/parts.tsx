@@ -78,7 +78,7 @@ const STORY = [
       "We’re starting with games. Today, anyone can describe an idea on Astrocade and play it minutes later. Our algorithm presents it to players most likely to enjoy it, and creators earn every time someone plays. But games are just the start: creators across our platform are exploring new categories of interactive play, from simulations to AI companions to educational games to memes",
     ],
     video: "papercut-io",
-    swoosh: { name: "violet" as const, box: { left: 472, top: 29, width: 2032, height: 805 }, img: { width: 2032, height: 805 }, rot: 0, flip: false },
+    swoosh: { name: "violet" as const, box: { left: 636, top: -45, width: 2032, height: 805 }, img: { width: 2032, height: 805 }, rot: 0, flip: false },
   },
   {
     title: ["Why we win."],
@@ -86,7 +86,7 @@ const STORY = [
       "AI can be used to make games, but only from models trained on code. At Astrocade, we’re developing the first frontier model trained on fun: built from the ground up within our platform, with each step of creation and every moment of play helping to make both better. Every day, our models learn from real-world experience how to make things more fun, while every player gets a feed more finely personalized to them, from tested classics to games created just minutes ago. It’s how we empower more creators, bring more players, and ensure the next creation is always better than the last.",
     ],
     video: "frozen-harbor",
-    swoosh: { name: "blue" as const, box: { left: 637, top: 528, width: 2465, height: 342 }, img: { width: 2465, height: 342 }, rot: 0, flip: false },
+    swoosh: { name: "blue" as const, box: { left: 637, top: 352, width: 2465, height: 342 }, img: { width: 2465, height: 342 }, rot: 0, flip: false },
   },
 ];
 const STEP_MS = 7000;
@@ -118,6 +118,27 @@ export function WhyNow() {
 
   return (
     <div ref={root} className="absolute inset-0">
+      {/* swoosh for the active step (behind the phone): draws in and wipes out, in sync with the copy */}
+      {STORY.map((s, i) => (
+        <div
+          key={s.swoosh.name}
+          className={`pointer-events-none absolute flex items-center justify-center ${visible && i === active ? "is-in" : ""}`}
+          style={s.swoosh.box}
+        >
+          <Swoosh
+            name={s.swoosh.name}
+            className="max-w-none shrink-0"
+            style={{
+              width: s.swoosh.img.width,
+              height: s.swoosh.img.height,
+              rotate: `${s.swoosh.rot}deg`,
+              scale: s.swoosh.flip ? "-1 1" : undefined,
+              ["--cycle" as string]: `${STEP_MS}ms`,
+            }}
+          />
+        </div>
+      ))}
+
       {/* phone cards (back: blue, front: video that swipes up like a feed) */}
       <div className="absolute left-[1013px] top-[120px] flex h-[592.9px] w-[222.2px] items-center justify-center">
         <div className="h-[512px] w-[236.4px] shrink-0 rounded-[14.8px] bg-[#122346]" style={{ transform: CARD }} />
@@ -144,26 +165,6 @@ export function WhyNow() {
         </div>
       </div>
 
-      {/* swoosh for the active step: draws in and wipes out, in sync with the copy */}
-      {STORY.map((s, i) => (
-        <div
-          key={s.swoosh.name}
-          className={`pointer-events-none absolute flex items-center justify-center ${visible && i === active ? "is-in" : ""}`}
-          style={s.swoosh.box}
-        >
-          <Swoosh
-            name={s.swoosh.name}
-            className="max-w-none shrink-0"
-            style={{
-              width: s.swoosh.img.width,
-              height: s.swoosh.img.height,
-              rotate: `${s.swoosh.rot}deg`,
-              scale: s.swoosh.flip ? "-1 1" : undefined,
-              ["--cycle" as string]: `${STEP_MS}ms`,
-            }}
-          />
-        </div>
-      ))}
 
       {/* accordion copy */}
       <div className="absolute left-[148px] top-[150px] w-[562px]">

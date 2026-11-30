@@ -5,8 +5,8 @@ const dir='/home/user/astrocade/public/img/home/';
 const SW={
  stats:{file:'swoosh-stats.svg',box:[-1379,0,2757,512],img:[2741,367],rot:-3.04,flip:false},
  whynow:{file:'swoosh-whynow.svg',box:[602,295,3398,631],img:[3379,452],rot:3.04,flip:true},
- violet:{file:'swoosh-violet.svg',box:[472,29,2032,805],img:[2032,805],rot:0,flip:false},
- blue:{file:'swoosh-blue.svg',box:[637,528,2465,342],img:[2465,342],rot:0,flip:false},
+ violet:{file:'swoosh-violet.svg',box:[636,-45,2032,805],img:[2032,805],rot:0,flip:false},
+ blue:{file:'swoosh-blue.svg',box:[637,352,2465,342],img:[2465,342],rot:0,flip:false},
 };
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
 const out={};
