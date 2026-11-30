@@ -18,14 +18,6 @@ const STATS = [
   { value: 2, suffix: "M+", label: "Creators", grad: GRAD_A, left: 1094, top: 906, w: 198 },
 ];
 
-const BACKERS = [
-  { src: "/img/home/sequoia.png", alt: "Sequoia", w: 175.7, h: 23.2 },
-  { src: "/img/home/sea.png", alt: "Sea", w: 121.3, h: 48 },
-  { src: "/img/home/google.png", alt: "Google", w: 107.2, h: 35.4 },
-  { src: "/img/home/nvidia.png", alt: "NVIDIA", w: 155.5, h: 28.6 },
-  { src: "/img/home/conviction.png", alt: "Conviction", w: 160.7, h: 31.3 },
-];
-
 const ANGELS = [
   ["Eric Schmidt", "Former CEO of Google"],
   ["Jerry Yang", "Co-founder of Yahoo"],
@@ -75,15 +67,6 @@ export default function Home() {
           <div className="a-fade absolute left-[996px] top-0 h-[151px] w-px bg-white/20" style={d(0.45)} />
         </InView>
 
-        {/* ── Backed by ── */}
-        <InView className="absolute left-[207px] flex w-[1027px] flex-col items-center gap-6" style={{ top: Y(1381) }}>
-          <p className="a-up text-[18px] leading-[1.55] text-white">Backed by</p>
-          <div className="flex items-center gap-[72px] opacity-80">
-            {BACKERS.map((b, i) => (
-              <img key={b.alt} src={b.src} alt={b.alt} className="a-up shrink-0 object-cover" style={{ width: b.w, height: b.h, ...d(0.1 + i * 0.08, { "--y": "16px" }) }} />
-            ))}
-          </div>
-        </InView>
 
         {/* ── "and the people…" with a swoosh that draws in and out on repeat ── */}
         <InView className="absolute inset-x-0 h-[700px]" style={{ top: Y(1631) }} threshold={0.3}>
