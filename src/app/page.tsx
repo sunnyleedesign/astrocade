@@ -41,13 +41,13 @@ const ANGELS = [
 const APP_STORE_URL = "https://www.astrocade.com";
 const PLAY_STORE_URL = "https://www.astrocade.com";
 
-/** App store download badge (Figma "Download - Component"). */
+/** App store download badge — outline style (Figma "Download - Component", dark). */
 function StoreBadge({ href, icon, iconW, iconH, prompt, store }: { href: string; icon: string; iconW: number; iconH: number; prompt: string; store: string }) {
   return (
     <a
       href={href}
       aria-label={`${prompt} ${store}`}
-      className="flex items-center gap-[9.3px] rounded-[10.4px] bg-white px-[13px] py-[9.3px] text-black transition-transform duration-300 hover:-translate-y-0.5"
+      className="flex items-center gap-[9.3px] rounded-[10.4px] border-[1.1px] border-white px-[13px] py-[9.3px] text-white transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-white/10"
     >
       <img src={icon} alt="" className="shrink-0" style={{ width: iconW, height: iconH }} />
       <span className="flex flex-col whitespace-nowrap font-medium">
