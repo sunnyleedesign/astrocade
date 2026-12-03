@@ -75,11 +75,11 @@ export default function Home() {
       <Nav />
       <HomeHero />
 
-      <Stage height={7208 - 830} innerClassName="overflow-x-clip">
+      <Stage height={7208 - 830}>
         {/* ── Stats: numbers tick up as their gradient sweeps in; stars pop in one by one ── */}
         <InView className="absolute inset-x-0 top-0 h-[700px]" threshold={0.2}>
-          <img src="/img/home/star-tr.webp" alt="" className="a-pop absolute mix-blend-lighten" style={{ left: 1190.5, top: Y(542), width: 313, height: 358, ...d(0.2) }} />
-          <img src="/img/home/star-bl.webp" alt="" className="a-pop absolute mix-blend-lighten" style={{ left: -0.3, top: Y(1026.6), width: 199, height: 231, ...d(0.6) }} />
+          <img src="/img/home/star-tr.webp" alt="" className="a-pop absolute max-w-none" style={{ left: 1190.5, top: Y(542), width: 376.5, height: 358.5, ...d(0.2) }} />
+          <img src="/img/home/star-bl.webp" alt="" className="a-pop absolute max-w-none" style={{ left: -16.1, top: Y(1020.5), width: 220.5, height: 243, ...d(0.6) }} />
         </InView>
         {STATS.map((s, i) => (
           <InView key={s.label} className="absolute flex flex-col items-center gap-6 text-center font-medium" style={{ left: s.left, top: Y(s.top), width: s.w }} threshold={0.6}>
@@ -117,7 +117,7 @@ export default function Home() {
         </InView>
 
         {/* ── Our Story ── */}
-        <InView className="absolute left-0 h-[810px] w-[1440px] overflow-hidden bg-navy" style={{ top: Y(2191) }} threshold={0.25}>
+        <InView className="absolute left-0 h-[810px] w-[1440px] bg-navy shadow-[0_0_0_100vmax_var(--color-navy)] [clip-path:inset(0_-100vmax)]" style={{ top: Y(2191) }} threshold={0.25}>
           <div className="absolute flex items-center justify-center" style={{ left: -82.9, top: -161, width: 1810.8, height: 1622.7 }}>
             <StoryLines className="h-[1629.7px] w-[1408.4px] max-w-none shrink-0 rotate-[-81.95deg]" />
           </div>
@@ -139,7 +139,7 @@ export default function Home() {
         </InView>
 
         {/* ── Why now / What we are / Why we win (auto-playing story) ── */}
-        <div className="absolute left-0 h-[1150px] w-[1440px] overflow-hidden" style={{ top: Y(3124) }}>
+        <div className="absolute left-0 h-[1150px] w-[1440px] [clip-path:inset(0_-100vmax)]" style={{ top: Y(3124) }}>
           <WhyNow />
         </div>
 
@@ -179,7 +179,7 @@ export default function Home() {
         </InView>
 
         {/* ── End module: boxes grow and shrink on repeat ── */}
-        <InView className="absolute left-0 h-[810px] w-[1440px] overflow-hidden bg-navy" style={{ top: Y(6115) }} threshold={0.2}>
+        <InView className="absolute left-0 h-[810px] w-[1440px] bg-navy shadow-[0_0_0_100vmax_var(--color-navy)] [clip-path:inset(0_-100vmax)]" style={{ top: Y(6115) }} threshold={0.2}>
           <EndBoxes />
           <h2 className="a-up absolute left-[148px] top-[104px] w-[625px] text-[48px] font-medium [text-wrap:wrap] leading-[0.95] tracking-[-0.06em]">
             ...and a community of funds, founders and operators <br />

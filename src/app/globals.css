@@ -64,9 +64,9 @@ body {
 
 /* ───────────── Scaled 1440 canvas (desktop sections) ───────────── */
 :root { --vs: 1; --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1); }
-.stage { position: relative; width: 100%; max-width: 1440px; margin-inline: auto; overflow-x: clip; }
+.stage { position: relative; width: 100%; max-width: 1440px; margin-inline: auto; }
 .stage > .stage-inner { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 0 0; transform: scale(var(--vs)); }
-html { overflow-x: clip; }
+html, body { overflow-x: clip; }
 /* no lone last word on a line in body copy; balanced headings */
 p { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
