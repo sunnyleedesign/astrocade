@@ -64,7 +64,7 @@ export default function MobileHome() {
       {/* ── Angels ── */}
       <InView className="mx-auto flex max-w-[560px] flex-col items-center gap-8 px-5 pt-[152px] text-center" threshold={0.1}>
         <p className="a-up text-[32px] font-medium leading-none tracking-[-0.06em]">Angels</p>
-        <div className="grid w-[335px] grid-cols-2 items-start gap-x-2 gap-y-6">
+        <div className="grid grid-cols-[158px_158px] items-start justify-center gap-x-2 gap-y-6">
           {ANGELS.map(([name, title], i) => (
             <div key={name} className="a-up flex flex-col items-center gap-0.5" style={d((i % 2) * 0.08 + Math.floor(i / 2) * 0.05, { "--y": "16px" })}>
               <p className="text-[18px] font-semibold">{name}</p>
