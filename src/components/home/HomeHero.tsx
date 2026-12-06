@@ -171,10 +171,10 @@ export default function HomeHero() {
           src="/img/hero-glow.svg"
           alt=""
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 w-[1655px] max-w-none -translate-x-1/2 -translate-y-1/2 load-fade"
+          className="pointer-events-none absolute left-1/2 top-1/2 w-[1655px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-60 load-fade"
         />
         <div
-          className="absolute inset-x-0 top-1/2 mx-auto flex max-w-[1168px] -translate-y-1/2 flex-col items-center gap-8 px-5 text-center drop-shadow-[0_2px_18px_rgba(4,14,34,0.5)] lg:gap-10"
+          className="absolute inset-x-0 top-1/2 mx-auto flex max-w-[1168px] -translate-y-1/2 flex-col items-center gap-8 px-5 text-center drop-shadow-[0_2px_18px_rgba(4,14,34,0.25)] lg:gap-10"
         >
           <div className="flex flex-col items-center gap-4">
             <p className="load-rise text-[18px] font-medium leading-[1.12] tracking-[-0.025em] lg:text-[20px]" style={{ ["--d" as string]: "0.15s" }}>

@@ -1,11 +1,13 @@
 /* Content + small pieces shared by the desktop stage and the mobile layout. */
 
-export const GRAD_A = "linear-gradient(90deg, #2be1a2 0%, #5578ff 95.81%)";
+/* One blue → green sweep across the whole stats row (Figma "Stats"): each number
+   gets its slice of it — #5578ff at the left edge of 15M+ to #2be1a2 at the right of 2M+. */
+const slice = (from: string, to: string) => `linear-gradient(90deg, ${from} 0%, ${to} 100%)`;
 /** left / top / w: placement on the desktop stage (Figma "Homepage") */
 export const STATS = [
-  { value: 15, suffix: "M+", label: "Monthly Players", grad: GRAD_A, left: 148, top: 906, w: 244 },
-  { value: 350, suffix: "M+", label: "Plays Every Month", grad: GRAD_A, left: 588, top: 910, w: 310 },
-  { value: 2, suffix: "M+", label: "Creators", grad: GRAD_A, left: 1094, top: 906, w: 198 },
+  { value: 15, suffix: "M+", label: "Monthly Players", grad: slice("#5578ff", "#4c8eeb"), left: 148, top: 906, w: 244 },
+  { value: 350, suffix: "M+", label: "Plays Every Month", grad: slice("#45a0db", "#39bdc2"), left: 588, top: 910, w: 310 },
+  { value: 2, suffix: "M+", label: "Creators", grad: slice("#32cfb2", "#2be1a2"), left: 1094, top: 906, w: 198 },
 ];
 
 export const ANGELS = [
