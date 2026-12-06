@@ -119,11 +119,8 @@ export default function MobileHome() {
 
       {/* ── Ending: boxes grow and shrink on repeat ── */}
       <InView className="relative mt-[120px] overflow-hidden bg-navy" threshold={0.2}>
-        <Board height={770}>
-          <EndBoxes states={END_STATES_MOBILE} radius={14} />
-        </Board>
         {/* copy sits outside the scaled board so it stays the hero's size on wider phones */}
-        <div className="absolute inset-x-0 top-20 mx-auto flex max-w-[560px] flex-col items-start gap-10 px-[30px]">
+        <div className="relative z-10 mx-auto pt-20 flex max-w-[560px] flex-col items-start gap-10 px-[30px]">
           <h2 className="a-up w-[335px] text-[56px] font-medium leading-[0.95] tracking-[-0.035em]">
             Play
             <br />
@@ -136,6 +133,10 @@ export default function MobileHome() {
             <StoreBadge href={PLAY_STORE_URL} icon="/img/home/badge-google.svg" iconW={33.87} iconH={36.84} prompt="Get it on" store="Google Play" />
           </div>
         </div>
+        {/* boxes' bottom row (board y 535) starts 130px under the buttons, whatever the phone width */}
+        <Board height={770} style={{ marginTop: "calc(130px - 535px * var(--ms))" }}>
+          <EndBoxes states={END_STATES_MOBILE} radius={14} />
+        </Board>
       </InView>
 
       {/* ── Footer ── */}
