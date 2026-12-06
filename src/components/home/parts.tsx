@@ -168,18 +168,15 @@ export function WhyVisual() {
 /** Opens item 0, 1, 2 as the top of `root` scrolls up past the middle of the screen,
  *  one item per `step` px. A click can open any item; scrolling on to the next
  *  step takes over again. */
-function useScrollStep(n: number, step: number, root: RefObject<HTMLElement | null>, enabled: boolean) {
+/** Mobile: the accordion pins mid-screen while each next PIN_STEP px of scroll opens the next item. */
+const PIN_STEP = 380;
+function usePinnedStep(n: number, root: RefObject<HTMLElement | null>, enabled: boolean) {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (!enabled) return;
-    let last = -1;
     const onScroll = () => {
       const top = root.current!.getBoundingClientRect().top;
-      const k = Math.max(0, Math.min(n - 1, Math.floor((innerHeight * 0.55 - top) / step)));
-      if (k !== last) {
-        last = k;
-        setI(k);
-      }
+      setI(Math.max(0, Math.min(n - 1, Math.floor(-top / PIN_STEP))));
     };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
@@ -188,21 +185,53 @@ function useScrollStep(n: number, step: number, root: RefObject<HTMLElement | nu
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
     };
-  }, [n, step, root, enabled]);
-  return { i, setI };
+  }, [n, root, enabled]);
+  /** tapping a title scrolls to that item's spot, so scrolling on carries on from there */
+  const go = (k: number) => {
+    const top = root.current!.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + k * PIN_STEP + (k ? PIN_STEP / 2 : 0), behavior: "smooth" });
+  };
+  return { i, go };
 }
 
-/** Accordion copy. Desktop: opens on its own one after another. Mobile: opens as you
- *  scroll through it. Either way, clicking a title opens that item. */
+/** Centres the accordion below the nav; if it is taller than the screen, keeps the open title in view instead. */
+function PinnedCenter({ active, className, children }: { active: number; className: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    const place = () => {
+      const top = 80;
+      const avail = innerHeight - top - 16;
+      const h = el.offsetHeight;
+      const item = el.children[active] as HTMLElement | undefined;
+      const y = h <= avail ? (avail - h) / 2 : Math.max(avail - h, -(item?.offsetTop ?? 0));
+      el.style.transform = `translateY(${top + y}px)`;
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    addEventListener("resize", place);
+    return () => {
+      ro.disconnect();
+      removeEventListener("resize", place);
+    };
+  }, [active]);
+  return (
+    <div ref={ref} className={`w-full transition-transform duration-700 ease-[var(--ease-out-expo)] ${className}`}>
+      {children}
+    </div>
+  );
+}
+
 export function WhyCopy({ mobile = false, className = "", style }: { mobile?: boolean; className?: string; style?: CSSProperties }) {
   const root = useRef<HTMLDivElement>(null);
   const timed = useCycle(STORY.length, COPY_MS, root, 0.3, !mobile);
-  const scrolled = useScrollStep(STORY.length, 320, root, mobile);
-  const active = mobile ? scrolled.i : timed.i;
-  const setI = mobile ? scrolled.setI : timed.setI;
+  const pinned = usePinnedStep(STORY.length, root, mobile);
+  const active = mobile ? pinned.i : timed.i;
+  const setI = mobile ? pinned.go : timed.setI;
   const restart = mobile ? () => {} : timed.restart;
-  return (
-    <div ref={root} className={className} style={style}>
+  const items = (
+    <>
       {STORY.map((s, i) => {
         const open = i === active;
         return (
@@ -239,6 +268,21 @@ export function WhyCopy({ mobile = false, className = "", style }: { mobile?: bo
           </div>
         );
       })}
+    </>
+  );
+  if (!mobile)
+    return (
+      <div ref={root} className={className} style={style}>
+        {items}
+      </div>
+    );
+  return (
+    <div ref={root} style={{ height: `calc(100svh + ${STORY.length * PIN_STEP}px)`, ...style }}>
+      <div className="sticky top-0 h-svh overflow-hidden">
+        <PinnedCenter active={active} className={className}>
+          {items}
+        </PinnedCenter>
+      </div>
     </div>
   );
 }
