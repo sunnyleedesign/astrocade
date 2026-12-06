@@ -118,21 +118,24 @@ export default function MobileHome() {
       </InView>
 
       {/* ── Ending: boxes grow and shrink on repeat ── */}
-      <InView className="mt-[120px] overflow-hidden bg-navy" threshold={0.2}>
+      <InView className="relative mt-[120px] overflow-hidden bg-navy" threshold={0.2}>
         <Board height={770}>
           <EndBoxes states={END_STATES_MOBILE} radius={14} />
-          <h2 className="a-up absolute left-[30px] top-20 w-[335px] text-[56px] font-medium leading-[0.95] tracking-[-0.035em]">
+        </Board>
+        {/* copy sits outside the scaled board so it stays the hero's size on wider phones */}
+        <div className="absolute inset-x-0 top-20 mx-auto flex max-w-[560px] flex-col items-start gap-10 px-[30px]">
+          <h2 className="a-up w-[335px] text-[56px] font-medium leading-[0.95] tracking-[-0.035em]">
             Play
             <br />
             <span className="text-neon">Astrocade</span>
             <br />
             today
           </h2>
-          <div className="a-up absolute left-[30px] top-[279px] flex flex-col items-start gap-4" style={d(0.15)}>
+          <div className="a-up flex flex-col items-start gap-3 [zoom:0.75]" style={d(0.15)}>
             <StoreBadge href={APP_STORE_URL} icon="/img/home/badge-apple.svg" iconW={27.9} iconH={33.86} prompt="Download on the" store="App Store" />
             <StoreBadge href={PLAY_STORE_URL} icon="/img/home/badge-google.svg" iconW={33.87} iconH={36.84} prompt="Get it on" store="Google Play" />
           </div>
-        </Board>
+        </div>
       </InView>
 
       {/* ── Footer ── */}
