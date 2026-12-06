@@ -62,24 +62,24 @@ export default function MobileHome() {
       </InView>
 
       {/* ── Angels ── */}
-      <InView className="mx-auto flex max-w-[560px] flex-col items-center gap-8 px-5 pt-20 text-center" threshold={0.1}>
+      <InView className="mx-auto flex max-w-[560px] flex-col items-center gap-8 px-5 pt-[152px] text-center" threshold={0.1}>
         <p className="a-up text-[32px] font-medium leading-none tracking-[-0.06em]">Angels</p>
-        <div className="flex flex-col items-center gap-6">
+        <div className="grid w-[335px] grid-cols-2 items-start gap-x-2 gap-y-6">
           {ANGELS.map(([name, title], i) => (
-            <div key={name} className="a-up flex flex-col items-center gap-0.5" style={d(i * 0.05, { "--y": "16px" })}>
-              <p className="text-[20px] font-semibold">{name}</p>
-              <p className="text-[15px] leading-[1.7] text-cloud">{title}</p>
+            <div key={name} className="a-up flex flex-col items-center gap-0.5" style={d((i % 2) * 0.08 + Math.floor(i / 2) * 0.05, { "--y": "16px" })}>
+              <p className="text-[18px] font-semibold">{name}</p>
+              <p className="text-[14px] leading-[1.7] text-cloud">{title}</p>
             </div>
           ))}
         </div>
       </InView>
 
-      <InView className="mx-auto max-w-[560px] px-5 pt-20" threshold={0.5}>
+      <InView className="mx-auto max-w-[560px] px-5 pt-[152px]" threshold={0.5}>
         <p className="a-up text-center text-[32px] font-medium leading-none tracking-[-0.06em]">…and the people who built the Internet’s biggest platforms</p>
       </InView>
 
       {/* ── Our Story: outline ripples in once; the 3 boxes keep moving ── */}
-      <InView className="mt-24 overflow-hidden bg-navy" threshold={0.2}>
+      <InView className="mt-[152px] overflow-hidden bg-navy" threshold={0.2}>
         <div className="mx-auto flex max-w-[560px] flex-col gap-6 px-5 pt-10">
           <div className="flex flex-col gap-4">
             <p className="a-up text-[18px] font-medium leading-[1.12] tracking-[-0.025em] text-neon">Our Story</p>

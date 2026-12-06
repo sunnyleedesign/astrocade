@@ -194,7 +194,7 @@ export function WhyCopy({ mobile = false, className = "", style }: { mobile?: bo
             <div className="grid transition-[grid-template-rows] duration-700 ease-[var(--ease-out-expo)]" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
               <div className="overflow-hidden">
                 <div
-                  className={`flex flex-col gap-[1.7em] leading-[1.7] text-muted transition-[opacity,translate] duration-700 ${mobile ? "pb-10 text-[15px]" : "w-[446px] pb-24 text-[16px]"}`}
+                  className={`flex flex-col gap-[1.7em] leading-[1.7] text-muted transition-[opacity,translate] duration-700 ${mobile ? "pb-10 text-[14px]" : "w-[446px] pb-24 text-[16px]"}`}
                   style={{ opacity: open ? 1 : 0, translate: open ? "0 0" : "0 16px", transitionDelay: open ? "200ms" : "0ms" }}
                 >
                   {s.body.map((p) => (
@@ -248,14 +248,14 @@ export function Founders({ mobile = false }: { mobile?: boolean }) {
             <div className={`flex items-center justify-between ${mobile ? "mt-6" : "mt-4 px-5"}`}>
               <div className="flex flex-col gap-1 text-white">
                 <span className={`font-semibold leading-none ${mobile ? "text-[16px]" : "text-[18px]"}`}>{f.name}</span>
-                <span className={`leading-[1.7] ${mobile ? "text-[15px]" : "text-[16px]"}`}>{f.role}</span>
+                <span className={`leading-[1.7] ${mobile ? "text-[14px]" : "text-[16px]"}`}>{f.role}</span>
               </div>
               <PlusButton open={isOpen} label={f.name} onClick={() => setOpen(isOpen ? null : i)} />
             </div>
             <div className="grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out-expo)]" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
               <div className="overflow-hidden">
                 <p
-                  className={`pt-6 leading-[1.7] text-white/70 transition-opacity duration-500 ${mobile ? "text-[15px]" : "w-[383px] px-5 text-[16px]"}`}
+                  className={`pt-6 leading-[1.7] text-white/70 transition-opacity duration-500 ${mobile ? "text-[14px]" : "w-[383px] px-5 text-[16px]"}`}
                   style={{ opacity: isOpen ? 1 : 0 }}
                 >
                   {noOrphan(f.bio)}
