@@ -97,7 +97,7 @@ const COPY_MS = 8000;
 const VISUAL_MS = 4500;
 
 /** Runs `n` steps every `ms` while `root` is on screen; `restart` resets the clock. */
-function useCycle(n: number, ms: number, root: RefObject<HTMLElement | null>, threshold = 0.3) {
+function useCycle(n: number, ms: number, root: RefObject<HTMLElement | null>, threshold = 0.3, enabled = true) {
   const [i, setI] = useState(0);
   const [visible, setVisible] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -107,6 +107,7 @@ function useCycle(n: number, ms: number, root: RefObject<HTMLElement | null>, th
     timer.current = on.current ? setInterval(() => setI((a) => (a + 1) % n), ms) : null;
   };
   useEffect(() => {
+    if (!enabled) return;
     const io = new IntersectionObserver(([e]) => {
       on.current = e.isIntersecting;
       setVisible(e.isIntersecting);
@@ -164,10 +165,42 @@ export function WhyVisual() {
   );
 }
 
-/** Accordion copy: opens on its own one after another; click jumps to an item. */
+/** Opens item 0, 1, 2 as the top of `root` scrolls up past the middle of the screen,
+ *  one item per `step` px. A click can open any item; scrolling on to the next
+ *  step takes over again. */
+function useScrollStep(n: number, step: number, root: RefObject<HTMLElement | null>, enabled: boolean) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (!enabled) return;
+    let last = -1;
+    const onScroll = () => {
+      const top = root.current!.getBoundingClientRect().top;
+      const k = Math.max(0, Math.min(n - 1, Math.floor((innerHeight * 0.55 - top) / step)));
+      if (k !== last) {
+        last = k;
+        setI(k);
+      }
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+    };
+  }, [n, step, root, enabled]);
+  return { i, setI };
+}
+
+/** Accordion copy. Desktop: opens on its own one after another. Mobile: opens as you
+ *  scroll through it. Either way, clicking a title opens that item. */
 export function WhyCopy({ mobile = false, className = "", style }: { mobile?: boolean; className?: string; style?: CSSProperties }) {
   const root = useRef<HTMLDivElement>(null);
-  const { i: active, setI, restart } = useCycle(STORY.length, COPY_MS, root, 0.3);
+  const timed = useCycle(STORY.length, COPY_MS, root, 0.3, !mobile);
+  const scrolled = useScrollStep(STORY.length, 320, root, mobile);
+  const active = mobile ? scrolled.i : timed.i;
+  const setI = mobile ? scrolled.setI : timed.setI;
+  const restart = mobile ? () => {} : timed.restart;
   return (
     <div ref={root} className={className} style={style}>
       {STORY.map((s, i) => {
