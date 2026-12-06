@@ -1,7 +1,7 @@
 "use client";
 
 import Swoosh from "./Swoosh";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 
 /** Glue the last two words together so a paragraph never ends on a lone word
  *  (backs up `text-wrap: pretty`, which not every browser supports yet). */
@@ -61,145 +61,102 @@ export function StatTicker({ value, suffix, grad, delay = 0, className = "" }: {
   );
 }
 
-/* ───────────── Why now / What we are / Why we win ───────────── */
-const STORY = [
+/* ───────────── Why now / What we are / Why we win ─────────────
+   The copy and the visual run on their own clocks (Figma "Why, what and why"):
+   the accordion opens one item after another (and on click), while the phone
+   keeps swapping game videos — with a swoosh drawing behind it — on its own loop. */
+export const STORY = [
   {
     title: ["Why now."],
     body: [
       "First, came text. Then photos, and videos. Each was a new way to create, and each took off only when technology could put it in everyone’s hands. Once everyone’s phone had a camera, photos and videos became the dominant forms of expression. Today, AI is doing the same for interactive content. For the first time in more than a decade, a truly new content category is emerging.",
       "Making something people can play, explore, or even just chat with used to take an entire team of coders, artists, musicians, and designers. Now all it takes is an idea —and Astrocade is where people share it.",
     ],
-    video: "daydream-arena",
-    swoosh: { name: "whynow" as const, box: { left: 602, top: 295, width: 3398, height: 631 }, img: { width: 3379, height: 452 }, rot: 3.04, flip: true },
   },
   {
     title: ["What we are and", "where we’re headed."],
     body: [
       "We’re starting with games. Today, anyone can describe an idea on Astrocade and play it minutes later. Our algorithm presents it to players most likely to enjoy it, and creators earn every time someone plays. But games are just the start: creators across our platform are exploring new categories of interactive play, from simulations to AI companions to educational games to memes",
     ],
-    video: "papercut-io",
-    swoosh: { name: "violet" as const, box: { left: 636, top: -45, width: 2032, height: 805 }, img: { width: 2032, height: 805 }, rot: 0, flip: false },
   },
   {
     title: ["Why we win."],
     body: [
       "AI can be used to make games, but only from models trained on code. At Astrocade, we’re developing the first frontier model trained on fun: built from the ground up within our platform, with each step of creation and every moment of play helping to make both better. Every day, our models learn from real-world experience how to make things more fun, while every player gets a feed more finely personalized to them, from tested classics to games created just minutes ago. It’s how we empower more creators, bring more players, and ensure the next creation is always better than the last.",
     ],
-    video: "frozen-harbor",
-    swoosh: { name: "blue" as const, box: { left: 637, top: 352, width: 2465, height: 342 }, img: { width: 2465, height: 342 }, rot: 0, flip: false },
   },
 ];
-const STEP_MS = 7000;
-const CARD = "rotate(20deg) scale(1, 0.94) skewX(20deg)";
+// swooshes behind the phone (positions on the 1440 × 1205 Figma frame)
+const SWOOSH_LAYERS = [
+  { name: "whynow" as const, box: { left: 650, top: 374, width: 3397, height: 631 }, img: { width: 3379, height: 452 }, rot: 3.04, flip: true },
+  { name: "violet" as const, box: { left: 664, top: 76, width: 2032, height: 805 }, img: { width: 2032, height: 805 }, rot: 0, flip: false },
+  { name: "blue" as const, box: { left: 665, top: 494, width: 2465, height: 342 }, img: { width: 2465, height: 342 }, rot: 0, flip: false },
+];
+const PHONE_VIDEOS = ["daydream-arena", "papercut-io", "frozen-harbor", "horizen", "zombie-miner"];
+const COPY_MS = 8000;
+const VISUAL_MS = 4500;
 
-export function WhyNow() {
-  const [active, setActive] = useState(0);
+/** Runs `n` steps every `ms` while `root` is on screen; `restart` resets the clock. */
+function useCycle(n: number, ms: number, root: RefObject<HTMLElement | null>, threshold = 0.3) {
+  const [i, setI] = useState(0);
   const [visible, setVisible] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-
+  const on = useRef(false);
   const restart = () => {
     if (timer.current) clearInterval(timer.current);
-    timer.current = setInterval(() => setActive((a) => (a + 1) % STORY.length), STEP_MS);
+    timer.current = on.current ? setInterval(() => setI((a) => (a + 1) % n), ms) : null;
   };
-
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
+      on.current = e.isIntersecting;
       setVisible(e.isIntersecting);
-      if (e.isIntersecting) restart();
-      else if (timer.current) clearInterval(timer.current);
-    }, { threshold: 0.35 });
+      restart();
+    }, { threshold });
     io.observe(root.current!);
     return () => {
       io.disconnect();
       if (timer.current) clearInterval(timer.current);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  return { i, setI, restart, visible };
+}
 
+/** Phone + swooshes, laid out on the 1440 Figma frame (scale the parent for mobile). */
+export function WhyVisual() {
+  const root = useRef<HTMLDivElement>(null);
+  const { i: v, visible } = useCycle(PHONE_VIDEOS.length, VISUAL_MS, root, 0.2);
+  const sw = v % SWOOSH_LAYERS.length;
   return (
-    <div ref={root} className="absolute inset-0">
-      {/* swoosh for the active step (behind the phone): draws in and wipes out, in sync with the copy */}
-      {STORY.map((s, i) => (
-        <div
-          key={s.swoosh.name}
-          className={`pointer-events-none absolute flex items-center justify-center ${visible && i === active ? "is-in" : ""}`}
-          style={s.swoosh.box}
-        >
+    <div ref={root} className="absolute left-0 top-0 h-[1205px] w-[1440px]">
+      {SWOOSH_LAYERS.map((s, i) => (
+        <div key={s.name} className={`pointer-events-none absolute flex items-center justify-center ${visible && i === sw ? "is-in" : ""}`} style={s.box}>
           <Swoosh
-            name={s.swoosh.name}
+            name={s.name}
             className="max-w-none shrink-0"
-            style={{
-              width: s.swoosh.img.width,
-              height: s.swoosh.img.height,
-              rotate: `${s.swoosh.rot}deg`,
-              scale: s.swoosh.flip ? "-1 1" : undefined,
-              ["--cycle" as string]: `${STEP_MS}ms`,
-            }}
+            style={{ width: s.img.width, height: s.img.height, rotate: `${s.rot}deg`, scale: s.flip ? "-1 1" : undefined, ["--cycle" as string]: `${VISUAL_MS}ms` }}
           />
         </div>
       ))}
-
-      {/* phone cards (back: blue, front: video that swipes up like a feed) */}
-      <div className="absolute left-[1013px] top-[120px] flex h-[592.9px] w-[222.2px] items-center justify-center">
-        <div className="h-[512px] w-[236.4px] shrink-0 rounded-[14.8px] bg-[#122346]" style={{ transform: CARD }} />
-      </div>
-      <div className="absolute left-[947px] top-[179px] flex h-[592.9px] w-[222.2px] items-center justify-center">
-        <div className="relative h-[512px] w-[236.4px] shrink-0 overflow-hidden rounded-[14.8px] bg-navy" style={{ transform: CARD }}>
-          {STORY.map((s, i) => {
-            const offset = ((i - active) % STORY.length + STORY.length) % STORY.length; // 0 = current
-            const pos = offset === 0 ? "0%" : offset === 1 ? "100%" : "-100%";
-            return (
-              <video
-                key={s.video}
-                src={`/video/games/${s.video}.mp4`}
-                poster={`/video/games/${s.video}.jpg`}
-                muted
-                loop
-                playsInline
-                autoPlay
-                className="absolute inset-0 size-full object-cover"
-                style={{ translate: `0 ${pos}`, transition: offset === 1 ? "none" : "translate 0.8s cubic-bezier(0.65,0,0.35,1)" }}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-
-      {/* accordion copy */}
-      <div className="absolute left-[148px] top-[150px] w-[562px]">
-        {STORY.map((s, i) => {
-          const open = i === active;
+      <div className="absolute left-[967.5px] top-[207px] h-[640px] w-[295.56px] rounded-[18.53px] bg-[#122346]" />
+      <div className="absolute left-[899px] top-[270.75px] h-[640px] w-[295.56px] overflow-hidden rounded-[18.53px] bg-navy">
+        {PHONE_VIDEOS.map((g, i) => {
+          const n = PHONE_VIDEOS.length;
+          const offset = ((i - v) % n + n) % n; // 0 = current
+          const pos = offset === 0 ? "0%" : offset === 1 ? "100%" : "-100%";
           return (
-            <div key={s.title[0]} className={i ? "border-t border-white/20" : ""}>
-              <button
-                type="button"
-                onClick={() => {
-                  setActive(i);
-                  restart();
-                }}
-                aria-expanded={open}
-                className={`block w-full text-left text-[32px] font-medium leading-[0.95] tracking-[-0.06em] transition-opacity duration-500 ${i ? "pt-14" : ""} ${open ? "opacity-100" : "opacity-20 hover:opacity-50"} ${open ? "pb-11" : "pb-14"}`}
-              >
-                {s.title.map((t) => (
-                  <span key={t} className="block">
-                    {t}
-                  </span>
-                ))}
-              </button>
-              <div className="grid transition-[grid-template-rows] duration-700 ease-[var(--ease-out-expo)]" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
-                <div className="overflow-hidden">
-                  <div
-                    className="flex w-[446px] flex-col gap-[1.7em] pb-24 text-[16px] leading-[1.7] text-muted transition-[opacity,translate] duration-700"
-                    style={{ opacity: open ? 1 : 0, translate: open ? "0 0" : "0 16px", transitionDelay: open ? "200ms" : "0ms" }}
-                  >
-                    {s.body.map((p) => (
-                      <p key={p.slice(0, 16)}>{noOrphan(p)}</p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+            <video
+              key={g}
+              src={`/video/games/${g}.mp4`}
+              poster={`/video/games/${g}.jpg`}
+              muted
+              loop
+              playsInline
+              autoPlay
+              preload="metadata"
+              className="absolute inset-0 size-full object-cover"
+              style={{ translate: `0 ${pos}`, transition: offset === 1 ? "none" : "translate 0.8s cubic-bezier(0.65,0,0.35,1)" }}
+            />
           );
         })}
       </div>
@@ -207,45 +164,100 @@ export function WhyNow() {
   );
 }
 
+/** Accordion copy: opens on its own one after another; click jumps to an item. */
+export function WhyCopy({ mobile = false, className = "", style }: { mobile?: boolean; className?: string; style?: CSSProperties }) {
+  const root = useRef<HTMLDivElement>(null);
+  const { i: active, setI, restart } = useCycle(STORY.length, COPY_MS, root, 0.3);
+  return (
+    <div ref={root} className={className} style={style}>
+      {STORY.map((s, i) => {
+        const open = i === active;
+        return (
+          <div key={s.title[0]} className={i ? "border-t border-white/20" : ""}>
+            <button
+              type="button"
+              onClick={() => {
+                setI(i);
+                restart();
+              }}
+              aria-expanded={open}
+              className={`block w-full text-left font-medium transition-opacity duration-500 ${mobile ? "text-[24px] leading-[1.12] tracking-[-0.025em]" : "text-[32px] leading-[1.12] tracking-[-0.025em]"} ${open ? "opacity-100" : "opacity-20 hover:opacity-50"} ${
+                mobile ? `${i ? "pt-10" : ""} ${open ? "pb-6" : "pb-10"}` : `${i ? "pt-[50px]" : ""} ${open ? "pb-[45px]" : "pb-[50px]"}`
+              }`}
+            >
+              {s.title.map((t) => (
+                <span key={t} className="block">
+                  {t}
+                </span>
+              ))}
+            </button>
+            <div className="grid transition-[grid-template-rows] duration-700 ease-[var(--ease-out-expo)]" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
+              <div className="overflow-hidden">
+                <div
+                  className={`flex flex-col gap-[1.7em] leading-[1.7] text-muted transition-[opacity,translate] duration-700 ${mobile ? "pb-10 text-[15px]" : "w-[446px] pb-24 text-[16px]"}`}
+                  style={{ opacity: open ? 1 : 0, translate: open ? "0 0" : "0 16px", transitionDelay: open ? "200ms" : "0ms" }}
+                >
+                  {s.body.map((p) => (
+                    <p key={p.slice(0, 16)}>{noOrphan(p)}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /* ───────────── Founders: + reveals the bio under the card ───────────── */
-const FOUNDERS = [
-  { name: "Amir Sadeghian", role: "Chief Executive Officer", bio: "Founding Director of AI at Aibee, a unicorn AI company (backed by Sequoia China) providing AI solutions for different business verticals. PhD, Stanford University.", img: "/img/home/bio-amir.webp", imgStyle: { inset: 0, width: "100%", height: "100%", objectFit: "cover" as const } },
-  { name: "Ali Sadeghian", role: "Chief Technology Officer", bio: "AI at Google Research. PhD, University of Florida.", img: "/img/home/bio-ali.webp", imgStyle: { height: "111.37%", left: "-19.49%", top: 0, width: "139.21%" } },
-  { name: "Fei-Fei Li", role: "Co-Founder & AI Strategist", bio: "Godmother of AI. Sequoia Professor of Computer Science at Stanford University.", img: "/img/home/bio-feifei.webp", imgStyle: { height: "140.39%", left: "-84.59%", top: "-7.06%", width: "258.23%" } },
+export const FOUNDERS = [
+  { name: "Amir Sadeghian", role: "Chief Executive Officer", bio: "Founding Director of AI at Aibee, a unicorn AI company (backed by Sequoia China) providing AI solutions for different business verticals. PhD, Stanford University.", img: "/img/home/founder-amir.webp" },
+  { name: "Ali Sadeghian", role: "Chief Technology Officer", bio: "AI at Google Research. PhD, University of Florida.", img: "/img/home/founder-ali.webp" },
+  { name: "Fei-Fei Li", role: "Co-Founder & AI Strategist", bio: "Godmother of AI. Sequoia Professor of Computer Science at Stanford University.", img: "/img/home/founder-feifei.webp" },
 ];
 
-export function Founders() {
+function PlusButton({ open, label, onClick }: { open: boolean; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={open}
+      aria-label={`${open ? "Hide" : "Show"} bio: ${label}`}
+      className="flex size-10 shrink-0 items-center justify-center rounded-full border-[0.25px] border-white backdrop-blur-[14px] transition-colors hover:bg-white/10"
+    >
+      <span aria-hidden className="relative block size-4">
+        <span className="absolute left-[3.33px] top-[7px] h-[2px] w-[9.33px] rounded-full bg-white" />
+        <span className={`absolute left-[7px] top-[3.33px] h-[9.33px] w-[2px] rounded-full bg-white transition-transform duration-300 ${open ? "rotate-90 scale-y-0" : ""}`} />
+      </span>
+    </button>
+  );
+}
+
+export function Founders({ mobile = false }: { mobile?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <div className="absolute left-[148px] top-0 flex w-[1144px] justify-between">
+    <div className={mobile ? "flex flex-col gap-10" : "flex gap-[19px]"}>
       {FOUNDERS.map((f, i) => {
         const isOpen = open === i;
         return (
-          <div key={f.name} className="group a-up w-[329px]" style={{ ["--d" as string]: `${i * 0.12}s` }}>
-            <div className="relative h-[411px] overflow-hidden rounded-[20px] bg-navy">
-              <img src={f.img} alt={f.name} className="absolute max-w-none transition-transform duration-700 ease-[var(--ease-out-expo)] group-has-[button:hover]:scale-[1.04]" style={f.imgStyle} />
+          <div key={f.name} className={`group a-up ${mobile ? "w-full" : "w-[403px]"}`} style={{ ["--d" as string]: `${i * 0.12}s` }}>
+            <div className="relative aspect-square overflow-hidden rounded-[20px] bg-navy">
+              <img src={f.img} alt={f.name} className="absolute inset-0 size-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-has-[button:hover]:scale-[1.04]" />
             </div>
-            <div className="mt-6 flex items-center justify-between">
-              <div className="flex flex-col text-white">
-                <span className="text-[20px] font-semibold">{f.name}</span>
-                <span className="text-[15px] leading-[1.7]">{f.role}</span>
+            <div className={`flex items-center justify-between ${mobile ? "mt-6" : "mt-4 px-5"}`}>
+              <div className="flex flex-col gap-1 text-white">
+                <span className={`font-semibold leading-none ${mobile ? "text-[16px]" : "text-[18px]"}`}>{f.name}</span>
+                <span className={`leading-[1.7] ${mobile ? "text-[15px]" : "text-[16px]"}`}>{f.role}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => setOpen(isOpen ? null : i)}
-                aria-expanded={isOpen}
-                aria-label={`${isOpen ? "Hide" : "Show"} bio: ${f.name}`}
-                className="flex size-10 shrink-0 items-center justify-center rounded-full border-[0.25px] border-white backdrop-blur-[14px] transition-colors hover:bg-white/10"
-              >
-                <span aria-hidden className="relative block size-4">
-                  <span className="absolute left-[3.33px] top-[7px] h-[2px] w-[9.33px] rounded-full bg-white" />
-                  <span className={`absolute left-[7px] top-[3.33px] h-[9.33px] w-[2px] rounded-full bg-white transition-transform duration-300 ${isOpen ? "rotate-90 scale-y-0" : ""}`} />
-                </span>
-              </button>
+              <PlusButton open={isOpen} label={f.name} onClick={() => setOpen(isOpen ? null : i)} />
             </div>
             <div className="grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out-expo)]" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
               <div className="overflow-hidden">
-                <p className="pt-8 text-[15px] leading-[1.45] text-muted transition-opacity duration-500" style={{ opacity: isOpen ? 1 : 0 }}>
+                <p
+                  className={`pt-6 leading-[1.7] text-white/70 transition-opacity duration-500 ${mobile ? "text-[15px]" : "w-[383px] px-5 text-[16px]"}`}
+                  style={{ opacity: isOpen ? 1 : 0 }}
+                >
                   {noOrphan(f.bio)}
                 </p>
               </div>
@@ -257,23 +269,90 @@ export function Founders() {
   );
 }
 
+/* ───────────── Our Story: 3 boxes grow in once, then keep trading places ─────────────
+   (Figma "Our Story" states; each box stays in its column and slides up/down) */
+const GRID_STATES = [
+  [490.5, 172, 172],
+  [490.5, 491, 172],
+  [172, 492, 492],
+];
+const GRID_X = [603, 920.9, 1240.5];
+const GRID_ORIGIN = ["origin-top-right", "origin-bottom-left", "origin-bottom-left"];
+
+export function StoryGrid() {
+  const root = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let id: ReturnType<typeof setInterval> | undefined;
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !id && !wait) {
+        // let the boxes finish growing in before they start to move
+        wait = setTimeout(() => {
+          wait = undefined;
+          setState((s) => (s + 1) % GRID_STATES.length);
+          id = setInterval(() => setState((s) => (s + 1) % GRID_STATES.length), 3200);
+        }, 2600);
+      } else if (!e.isIntersecting) {
+        clearTimeout(wait);
+        wait = undefined;
+        clearInterval(id);
+        id = undefined;
+      }
+    }, { threshold: 0.25 });
+    io.observe(root.current!);
+    return () => {
+      io.disconnect();
+      clearTimeout(wait);
+      clearInterval(id);
+    };
+  }, []);
+  const content: ReactNode[] = [
+    <video key="g1" src="/video/games/tiny-planet-chopper.mp4" poster="/img/home/grid1.webp" muted loop playsInline autoPlay className="size-full object-cover" />,
+    <img key="g2" src="/img/home/grid2.webp" alt="" className="size-full" />,
+    <img key="g3" src="/img/home/grid3-star.webp" alt="" className="absolute left-[4.15px] top-[20.25px] h-[278px] w-[311px] max-w-none" />,
+  ];
+  return (
+    <div ref={root} className="absolute inset-0">
+      {GRID_X.map((x, i) => (
+        <div
+          key={i}
+          className="absolute size-[320px]"
+          style={{ left: x, top: GRID_STATES[state][i], transition: "top 1.1s cubic-bezier(0.65,0,0.35,1)" }}
+        >
+          <div className={`grid-in relative size-full overflow-hidden ${GRID_ORIGIN[i]} ${i === 2 ? "bg-blue" : ""}`} style={{ ["--d" as string]: `${0.4 + i * 0.2}s` }}>
+            {content[i]}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ───────────── End module: 3 boxes resize through 3 storyboard states, on repeat ───────────── */
-type Box = { x: number; y: number; s: number };
-const END_STATES: Box[][] = [
-  // [raft video, domino video, green image] — Figma "End 4" → "End 6" → "End 7"
+export type Box = { x: number; y: number; s: number };
+// [raft video, domino video, green image] — Figma "End 4" → "End 1" → "End 5"
+export const END_STATES: Box[][] = [
   [{ x: 1235, y: 51, s: 294 }, { x: 730, y: 345, s: 505 }, { x: 560, y: 673, s: 150 }],
   [{ x: 1079, y: -21, s: 450 }, { x: 730, y: 429, s: 349 }, { x: 560, y: 581, s: 150 }],
   [{ x: 1235, y: -49, s: 435 }, { x: 1035, y: 386, s: 200 }, { x: 619, y: 386, s: 396 }],
 ];
+// mobile "Ending" frames (375 wide)
+export const END_STATES_MOBILE: Box[][] = [
+  [{ x: 251.5, y: 310, s: 225 }, { x: 77, y: 535, s: 174.5 }, { x: -8, y: 611, s: 75 }],
+  [{ x: 251, y: 359, s: 177 }, { x: 168, y: 535, s: 83 }, { x: -17, y: 535, s: 175 }],
+  [{ x: 251, y: 437, s: 98.5 }, { x: 76, y: 535, s: 175 }, { x: -16, y: 535, s: 82 }],
+];
 
-export function EndBoxes() {
+export function EndBoxes({ states = END_STATES, radius = 20 }: { states?: Box[][]; radius?: number }) {
   const [state, setState] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let id: ReturnType<typeof setInterval> | undefined;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !id) id = setInterval(() => setState((s) => (s + 1) % END_STATES.length), 3000);
+      if (e.isIntersecting && !id) id = setInterval(() => setState((s) => (s + 1) % states.length), 3000);
       else if (!e.isIntersecting && id) {
         clearInterval(id);
         id = undefined;
@@ -284,20 +363,21 @@ export function EndBoxes() {
       io.disconnect();
       if (id) clearInterval(id);
     };
-  }, []);
-  const boxes = END_STATES[state];
+  }, [states.length]);
+  const boxes = states[state];
   const content: ReactNode[] = [
     <video key="raft" src="/video/games/drift-market.mp4" poster="/video/games/drift-market.jpg" muted loop playsInline autoPlay className="size-full object-cover" />,
     <video key="domino" src="/video/games/one-little-push.mp4" poster="/video/games/one-little-push.jpg" muted loop playsInline autoPlay className="size-full object-cover" />,
     <img key="green" src="/img/home/end-grid1.webp" alt="" className="absolute left-1/2 top-[calc(50%-7%)] h-[244%] w-[137%] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover" />,
   ];
+  const ease = "1.1s cubic-bezier(0.65,0,0.35,1)";
   return (
     <div ref={root} className="absolute inset-0">
       {boxes.map((b, i) => (
         <div
           key={i}
-          className={`absolute overflow-hidden rounded-[20px] ${i === 2 ? "bg-neon" : "bg-navy"}`}
-          style={{ left: b.x, top: b.y, width: b.s, height: b.s, transition: "left 1.1s cubic-bezier(0.65,0,0.35,1), top 1.1s cubic-bezier(0.65,0,0.35,1), width 1.1s cubic-bezier(0.65,0,0.35,1), height 1.1s cubic-bezier(0.65,0,0.35,1)" }}
+          className={`absolute overflow-hidden ${i === 2 ? "bg-neon" : "bg-navy"}`}
+          style={{ left: b.x, top: b.y, width: b.s, height: b.s, borderRadius: radius, transition: `left ${ease}, top ${ease}, width ${ease}, height ${ease}` }}
         >
           {content[i]}
         </div>

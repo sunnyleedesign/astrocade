@@ -69,7 +69,8 @@ export default function HomeHero() {
 
       if (visible) {
         // fit the 1440 × 830 design frame to cover the viewport
-        const s = Math.max(innerWidth / 1440, innerHeight / 830);
+        // (on phones the tiles shrink so three columns show, like Figma "Mobile" hero)
+        const s = innerWidth < 768 ? innerWidth / 590 : Math.max(innerWidth / 1440, innerHeight / 830);
         const hw = innerWidth / 2 / s; // half viewport, in design px
         const hh = innerHeight / 2 / s;
 
@@ -173,17 +174,22 @@ export default function HomeHero() {
           className="pointer-events-none absolute left-1/2 top-1/2 w-[1655px] max-w-none -translate-x-1/2 -translate-y-1/2 load-fade"
         />
         <div
-          className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center gap-6 px-5 text-center drop-shadow-[0_2px_18px_rgba(4,14,34,0.5)] lg:gap-10"
+          className="absolute inset-x-0 top-1/2 mx-auto flex max-w-[1168px] -translate-y-1/2 flex-col items-center gap-8 px-5 text-center drop-shadow-[0_2px_18px_rgba(4,14,34,0.5)] lg:gap-10"
         >
-          <h1 className="text-[40px] font-medium leading-[0.95] tracking-[-0.035em] sm:text-[56px] lg:text-[80px]">
-            <span className="load-rise block" style={{ ["--d" as string]: "0.25s" }}>Where the Internet</span>
-            <span className="load-rise block" style={{ ["--d" as string]: "0.4s" }}>
-              <span className="grad-text -mb-[0.2em] block pb-[0.2em]" style={{ backgroundImage: "linear-gradient(253.26deg, #c42fed 0.94%, #ff4288 98.94%)" }}>
-                comes to play.
+          <div className="flex flex-col items-center gap-4">
+            <p className="load-rise text-[18px] font-medium leading-[1.12] tracking-[-0.025em] lg:text-[20px]" style={{ ["--d" as string]: "0.15s" }}>
+              About Astrocade
+            </p>
+            <h1 className="max-w-[335px] text-[56px] font-medium leading-[0.95] tracking-[-0.035em] sm:max-w-none lg:text-[80px]">
+              <span className="load-rise block" style={{ ["--d" as string]: "0.25s" }}>Where the Internet</span>
+              <span className="load-rise block" style={{ ["--d" as string]: "0.4s" }}>
+                <span className="grad-text -mb-[0.2em] block pb-[0.2em]" style={{ backgroundImage: "linear-gradient(253.26deg, #c42fed 0.94%, #ff4288 98.94%)" }}>
+                  comes to play.
+                </span>
               </span>
-            </span>
-          </h1>
-          <p className="load-rise max-w-[520px] text-[15px] leading-[1.55] text-white lg:text-[18px]" style={{ ["--d" as string]: "0.6s" }}>
+            </h1>
+          </div>
+          <p className="load-rise max-w-[287px] text-[17px] leading-[1.55] text-white lg:max-w-[520px] lg:text-[18px]" style={{ ["--d" as string]: "0.6s" }}>
             Astrocade is where anyone can create, share, and play games and interactive content
           </p>
         </div>

@@ -3,10 +3,10 @@ const {chromium}=require('playwright');const fs=require('fs');
 const dir='/home/user/astrocade/public/img/home/';
 // placement on the 1440 stage (box = flex container, image centred), for visible-window calc
 const SW={
- stats:{file:'swoosh-stats.svg',box:[-1379,0,2757,512],img:[2741,367],rot:-3.04,flip:false},
- whynow:{file:'swoosh-whynow.svg',box:[602,295,3398,631],img:[3379,452],rot:3.04,flip:true},
- violet:{file:'swoosh-violet.svg',box:[636,-45,2032,805],img:[2032,805],rot:0,flip:false},
- blue:{file:'swoosh-blue.svg',box:[637,352,2465,342],img:[2465,342],rot:0,flip:false},
+ stats:{file:'swoosh-stats.svg',box:[324,0,2754.5,462.3],img:[2741.57,318.85],rot:-3.01,flip:true},
+ whynow:{file:'swoosh-whynow.svg',box:[650,374,3397,631],img:[3379,452],rot:3.04,flip:true},
+ violet:{file:'swoosh-violet.svg',box:[664,76,2032,805],img:[2032,805],rot:0,flip:false},
+ blue:{file:'swoosh-blue.svg',box:[665,494,2465,342],img:[2465,342],rot:0,flip:false},
 };
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
 const out={};

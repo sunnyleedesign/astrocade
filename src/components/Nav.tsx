@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+// Figma "Updated Website" nav: Careers · Blog · Press (Our Story lives in the footer)
 export const NAV_LINKS = [
-  { href: "/our-story", label: "Our Story" },
   { href: "/careers", label: "Careers" },
   { href: "/blog", label: "Blog" },
   { href: "/press", label: "Press" },
@@ -15,8 +15,9 @@ export const PLAY_URL = "https://www.astrocade.com";
 const PILL = "rounded-full border-[0.75px] border-[rgba(202,202,202,0.26)] bg-[rgba(4,14,34,0.55)] backdrop-blur-[14px]";
 
 function Logo({ className = "" }: { className?: string }) {
+  // 135.5 × 24 on desktop; 113 × 20 on phones (Figma "Mobile" nav)
   return (
-    <span className={`relative block h-6 w-[135.5px] ${className}`}>
+    <span className={`relative block h-6 w-[135.5px] origin-top-left max-lg:-mb-1 max-lg:-mr-[22.5px] max-lg:scale-[0.8333] ${className}`}>
       <img src="/img/logo-mark.svg" alt="" className="absolute left-0 top-0 h-6 w-[25px]" />
       <img src="/img/logo-wordmark.svg" alt="Astrocade" className="absolute left-[33.2px] top-[5.2px] h-[14.9px] w-[102.3px]" />
     </span>
@@ -43,8 +44,8 @@ export default function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 pt-4 lg:px-8 lg:pt-6">
-        <Link href="/" aria-label="Astrocade home" className={`${PILL} flex h-12 items-center pb-2 pl-3 pr-5 pt-[5px]`}>
+      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 pt-4 lg:pl-16 lg:pr-14 lg:pt-6">
+        <Link href="/" aria-label="Astrocade home" className={`${PILL} flex h-10 items-center px-4 lg:h-12 lg:pb-2 lg:pl-3 lg:pr-5 lg:pt-[5px]`}>
           <Logo />
         </Link>
 
@@ -66,7 +67,7 @@ export default function Nav() {
           aria-label="Open menu"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className={`${PILL} flex size-12 items-center justify-center lg:hidden`}
+          className={`${PILL} flex size-10 items-center justify-center lg:hidden`}
         >
           <span className="flex w-4 flex-col gap-[5px]">
             <span className="h-[1.5px] rounded bg-white" />

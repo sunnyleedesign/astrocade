@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { SWOOSHES } from "./swooshes";
 
 /**
@@ -11,7 +11,8 @@ import { SWOOSHES } from "./swooshes";
  */
 export default function Swoosh({ name, className = "", style }: { name: keyof typeof SWOOSHES; className?: string; style?: CSSProperties }) {
   const s = SWOOSHES[name];
-  const id = `swoosh-${name}`;
+  // unique per instance: the desktop and mobile layouts both render swooshes
+  const id = `swoosh-${name}-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio="none" overflow="visible" aria-hidden className={`trim-swoosh ${className}`} style={style}>
       <defs>

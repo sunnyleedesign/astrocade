@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   robots: { index: false }, // new site in progress — remove when it goes live
 };
 
-const scaleScript = `(function(){var d=document.documentElement;function u(){d.style.setProperty('--vs',String(Math.min(d.clientWidth,1440)/1440))}u();addEventListener('resize',u)})();`;
+const scaleScript = `(function(){var d=document.documentElement;function u(){var w=d.clientWidth;d.style.setProperty('--vs',String(Math.min(w,1440)/1440));d.style.setProperty('--ms',String(Math.min(w,560)/375))}u();addEventListener('resize',u)})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
