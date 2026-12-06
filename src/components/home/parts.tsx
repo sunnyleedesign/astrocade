@@ -338,11 +338,12 @@ export const END_STATES: Box[][] = [
   [{ x: 1079, y: -21, s: 450 }, { x: 730, y: 429, s: 349 }, { x: 560, y: 581, s: 150 }],
   [{ x: 1235, y: -49, s: 435 }, { x: 1035, y: 386, s: 200 }, { x: 619, y: 386, s: 396 }],
 ];
-// mobile "Ending" frames (375 wide)
+// mobile "Ending" frames (375 wide). The raft box sits at x 266 (Figma: 251) so it
+// keeps a 16px gap from the Google Play badge, which ends at x 250.
 export const END_STATES_MOBILE: Box[][] = [
-  [{ x: 251.5, y: 310, s: 225 }, { x: 77, y: 535, s: 174.5 }, { x: -8, y: 611, s: 75 }],
-  [{ x: 251, y: 359, s: 177 }, { x: 168, y: 535, s: 83 }, { x: -17, y: 535, s: 175 }],
-  [{ x: 251, y: 437, s: 98.5 }, { x: 76, y: 535, s: 175 }, { x: -16, y: 535, s: 82 }],
+  [{ x: 266, y: 310, s: 225 }, { x: 77, y: 535, s: 174.5 }, { x: -8, y: 611, s: 75 }],
+  [{ x: 266, y: 359, s: 177 }, { x: 168, y: 535, s: 83 }, { x: -17, y: 535, s: 175 }],
+  [{ x: 266, y: 441, s: 98.5 }, { x: 76, y: 535, s: 175 }, { x: -16, y: 535, s: 82 }],
 ];
 
 export function EndBoxes({ states = END_STATES, radius = 20 }: { states?: Box[][]; radius?: number }) {
