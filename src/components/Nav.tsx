@@ -28,7 +28,7 @@ function PlayCta({ className = "" }: { className?: string }) {
   return (
     <a
       href={PLAY_URL}
-      className={`flex h-12 items-center justify-center rounded-full px-4 text-[13px] font-medium text-dark-navy transition-[background-position] duration-500 hover:[background-position:0_100%] ${className}`}
+      className={`flex h-12 items-center justify-center rounded-full px-4 text-[13px] font-semibold text-dark-navy transition-[background-position] duration-500 hover:[background-position:0_100%] ${className}`}
       style={{ backgroundImage: "linear-gradient(180deg, #2be1a2 0%, #5578ff 50%, #5578ff 100%)", backgroundSize: "100% 200%" }}
     >
       Play Astrocade
@@ -45,7 +45,7 @@ export default function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 pt-4 lg:pl-16 lg:pr-14 lg:pt-6">
-        <Link href="/" aria-label="Astrocade home" className={`${PILL} flex h-10 items-center px-4 lg:h-12 lg:pb-2 lg:pl-3 lg:pr-5 lg:pt-[5px]`}>
+        <Link href="/" aria-label="Astrocade home" className={`${PILL} flex h-10 items-center px-4 lg:h-12`}>
           <Logo />
         </Link>
 
@@ -84,7 +84,7 @@ export default function Nav() {
         className={`fixed inset-0 z-[60] flex flex-col bg-navy transition-[opacity,visibility] duration-300 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <div className="flex items-center justify-between px-5 pt-4">
-          <span className={`${PILL} flex h-12 items-center pb-2 pl-3 pr-5 pt-[5px]`}>
+          <span className={`${PILL} flex h-12 items-center px-4`}>
             <Logo />
           </span>
           <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className={`${PILL} flex size-12 items-center justify-center text-xl text-white`}>

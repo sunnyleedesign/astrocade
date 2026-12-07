@@ -95,9 +95,7 @@ export default function MobileHome() {
             88px so the gap between the copy and the boxes is half of Figma's 177px */}
         <Board height={408}>
           <div className="absolute left-0 top-0 h-[810px] w-[1440px] origin-top-left" style={{ transform: "translate(-313.5px, 3px) scale(0.5)" }}>
-            <div className="absolute flex items-center justify-center" style={{ left: -82.9, top: -161, width: 1810.8, height: 1622.7 }}>
-              <StoryLines className="h-[1629.7px] w-[1408.4px] max-w-none shrink-0 rotate-[-81.95deg]" />
-            </div>
+            <StoryLines className="absolute max-w-none" style={{ left: -82.9, top: -161, width: 1810.6, height: 1620.5 }} />
             <StoryGrid />
           </div>
         </Board>

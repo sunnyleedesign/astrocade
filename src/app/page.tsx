@@ -79,9 +79,7 @@ export default function Home() {
 
         {/* ── Our Story: outline ripples in once and stays; the 3 boxes keep moving ── */}
         <InView className="absolute left-0 h-[810px] w-[1440px] bg-navy shadow-[0_0_0_100vmax_var(--color-navy)] [clip-path:inset(0_-100vmax)]" style={{ top: Y(2406) }} threshold={0.25}>
-          <div className="absolute flex items-center justify-center" style={{ left: -82.9, top: -161, width: 1810.8, height: 1622.7 }}>
-            <StoryLines className="h-[1629.7px] w-[1408.4px] max-w-none shrink-0 rotate-[-81.95deg]" />
-          </div>
+          <StoryLines className="absolute max-w-none" style={{ left: -82.9, top: -161, width: 1810.6, height: 1620.5 }} />
           <StoryGrid />
           <img src="/img/home/story-shadow.svg" alt="" aria-hidden className="pointer-events-none absolute max-w-none" style={{ left: 6, top: -109, width: 874, height: 726 }} />
           <div className="absolute left-24 top-[120px] flex w-[678px] flex-col gap-10">
