@@ -353,7 +353,14 @@ const GRID_STATES = [
   [490.5, 491, 172],
   [172, 492, 492],
 ];
-const GRID_X = [603, 920.9, 1240.5];
+const GRID_X = [603, 920.9, 1241];
+/** 20px corners, except the corners a box shares with a neighbour in the same row (they meet square). */
+function gridRadius(tops: number[], i: number) {
+  const same = (j: number) => j >= 0 && j < tops.length && Math.abs(tops[j] - tops[i]) < 160;
+  const l = same(i - 1) ? 0 : 20;
+  const r = same(i + 1) ? 0 : 20;
+  return `${l}px ${r}px ${r}px ${l}px`;
+}
 const GRID_ORIGIN = ["origin-top-right", "origin-bottom-left", "origin-bottom-left"];
 
 export function StoryGrid() {
@@ -398,7 +405,8 @@ export function StoryGrid() {
           className="absolute size-[320px]"
           style={{ left: x, top: GRID_STATES[state][i], transition: "top 1.1s cubic-bezier(0.65,0,0.35,1)" }}
         >
-          <div className={`grid-in relative size-full overflow-hidden ${GRID_ORIGIN[i]} ${i === 2 ? "bg-blue" : ""}`} style={{ ["--d" as string]: `${0.4 + i * 0.2}s` }}>
+          <div className={`grid-in relative size-full overflow-hidden ${GRID_ORIGIN[i]} ${i === 2 ? "bg-blue" : ""}`}
+            style={{ ["--d" as string]: `${0.4 + i * 0.2}s`, borderRadius: gridRadius(GRID_STATES[state], i), transition: "border-radius 0.5s" }}>
             {content[i]}
           </div>
         </div>
