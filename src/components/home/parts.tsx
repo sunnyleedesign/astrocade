@@ -348,15 +348,17 @@ export function Founders({ mobile = false }: { mobile?: boolean }) {
 
 /* ───────────── Our Story: 3 boxes grow in once, then keep trading places ─────────────
    (Figma "Our Story" states; each box stays in its column and slides up/down) */
+// exact 320px grid so boxes in a row share the same top and bottom and meet edge to edge
+const ROW = [172, 490]; // bottom row ends flush with the section (810)
 const GRID_STATES = [
-  [490.5, 172, 172],
-  [490.5, 491, 172],
-  [172, 492, 492],
+  [ROW[1], ROW[0], ROW[0]],
+  [ROW[1], ROW[1], ROW[0]],
+  [ROW[0], ROW[1], ROW[1]],
 ];
-const GRID_X = [603, 920.9, 1241];
+const GRID_X = [601, 921, 1241];
 /** 20px corners, except the corners a box shares with a neighbour in the same row (they meet square). */
 function gridRadius(tops: number[], i: number) {
-  const same = (j: number) => j >= 0 && j < tops.length && Math.abs(tops[j] - tops[i]) < 160;
+  const same = (j: number) => j >= 0 && j < tops.length && tops[j] === tops[i];
   const l = same(i - 1) ? 0 : 20;
   const r = same(i + 1) ? 0 : 20;
   return `${l}px ${r}px ${r}px ${l}px`;
